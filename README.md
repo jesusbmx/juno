@@ -7,13 +7,36 @@ Juno is a utility library designed to simplify common tasks in Java and Android 
 To include Juno in your project using Gradle, add the following dependency:
 ```
 dependencies {
-  implementation 'com.github.jesusbmx:juno:1.0.8'
+  implementation 'com.github.jesusbmx:juno:1.0.9'
 }
 ```
 
 Alternatively, you can download the JAR file directly from [JitPack](https://jitpack.io/#jesusbmx/juno):
 
-Download [juno.jar](https://jitpack.io/com/github/jesusbmx/juno/1.0.8/juno-1.0.8.jar)
+Download [juno.jar](https://jitpack.io/com/github/jesusbmx/juno/1.0.9/juno-1.0.9.jar)
+
+## Requirements
+
+- **Java 8 or newer.** Since 1.0.9 the library is compiled for Java 8 (bytecode level 52). Version 1.0.8 and earlier targeted Java 7.
+- **Android:** Android Gradle Plugin 3.0 or newer (Java 8 bytecode support).
+
+## What's new in 1.0.9
+
+- The minimum Java version is now **8** (it was 7).
+- Stable **module name** for the Java module system (JPMS): `Automatic-Module-Name: juno`. It no longer depends on the JAR file name, so IDEs such as NetBeans (macOS, Windows, Linux) resolve it consistently. See [Java modules](#java-modules-jpms).
+
+## Java modules (JPMS)
+
+The JAR declares the automatic module name **`juno`**.
+
+- **Project without `module-info.java`** (or source level 8): nothing changes, use the JAR from the classpath as always.
+- **Project with `module-info.java`** (source level 9 or higher): a JAR on the classpath is **not visible** to your module. Add it to the **module path** (NetBeans: *Project Properties → Libraries → Modulepath*; Maven and Gradle do this for you) and declare it:
+
+```java
+module your.app {
+  requires juno;
+}
+```
 
 
 ## Documentation
